@@ -18,6 +18,9 @@ using Microsoft.Identity.Web;
 
 namespace AirWeb.AppServices.Core.EntityServices.Staff;
 
+/// <summary>
+/// Provide methods for interacting with user accounts
+/// </summary>
 public interface IStaffService : IDisposable, IAsyncDisposable
 {
     Task<StaffViewDto> GetCurrentUserAsync();
@@ -129,7 +132,7 @@ public sealed class StaffService(
 
     public async Task<IReadOnlyList<AppRole>> GetAppRolesAsync(string id) =>
         AppRole.RolesAsAppRoles(await GetRolesAsync(id).ConfigureAwait(false))
-            .OrderBy(r => r.DisplayName).ToList();
+            .OrderBy(r => r.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToList();
 
     public async Task<IdentityResult> UpdateRolesAsync(string id, Dictionary<string, bool> roles)
     {

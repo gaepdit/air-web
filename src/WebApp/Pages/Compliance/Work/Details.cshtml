@@ -59,7 +59,7 @@
             <div>
                 @if (Model.UserCan[ComplianceOperation.Edit])
                 {
-                    <a asp-page="Edit/Index" asp-route-id="@Model.Id.ToString()" class="btn btn-outline-primary">Edit</a>
+                    <a asp-page="Edit/Index" asp-route-id="@Model.Id" class="btn btn-outline-primary">Edit</a>
                 }
                 @if (Model.UserCan[ComplianceOperation.Close] || Model.UserCan[ComplianceOperation.Reopen])
                 {
@@ -182,7 +182,7 @@
 @if (Model.UserCan[ComplianceOperation.Delete])
 {
     <div class="mt-4 text-end d-print-none">
-        <a asp-page="Delete" asp-route-id="@Model.Id.ToString()"
+        <a asp-page="Delete" asp-route-id="@Model.Id"
            class="btn btn-sm btn-link px-0 link-danger link-offset-2 link-underline-opacity-0 link-underline-opacity-75-hover">
             Delete @workTypeName
         </a>

@@ -90,7 +90,7 @@
 
         <div class="row mt-2">
             <h2>Contact <small class="text-body-secondary">(optional)</small></h2>
-            <p class="form-text text-info">Additional contacts can be added later.</p>
+            <p class="form-text text-info-emphasis">Additional contacts can be added later.</p>
 
             <div class="col-md-6">
                 <h3 class="h5 d-none d-md-block">Personal Info</h3>
@@ -108,7 +108,7 @@
                 <div class="mb-3">
                     @Html.EditorFor(e => e.Item.Contact.Email, EditorTemplate.Input)
                 </div>
-                <div class="form-text text-info mb-1">Additional phone numbers can be added later.</div>
+                <div class="form-text text-info-emphasis mb-1">Additional phone numbers can be added later.</div>
                 <div class="input-group mb-3">
                     @Html.EditorFor(e => e.Item.Contact.PhoneNumber.Number, EditorTemplate.Input)
                     @Html.EditorFor(e => e.Item.Contact.PhoneNumber.Type, EditorTemplate.SelectOptional,

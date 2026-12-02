@@ -38,6 +38,8 @@ public sealed class RepositoryHelper : IDisposable, IAsyncDisposable
         _options = SqliteInMemory.CreateOptions<AppDbContext>(
             // Uncomment the following line to log SQL statements:
             // builder => builder.LogTo(Console.WriteLine, events: [RelationalEventId.CommandExecuted])
+            // Uncomment the following line for detailed errors:
+            // builder => builder.EnableDetailedErrors().EnableSensitiveDataLogging()
         );
         using var context = new AppDbContext(_options);
         context.Database.EnsureClean();
