@@ -87,15 +87,15 @@
             <div class="btn-group">
                 @if (Model.UserCan[CaseFileOperation.EditCaseFile])
                 {
-                    <a asp-page="Edit" asp-route-id="@Model.Id.ToString()" class="btn btn-outline-primary">Edit</a>
+                    <a asp-page="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Edit</a>
                 }
                 @if (Model.UserCan[CaseFileOperation.CloseCaseFile] && !caseFile.MandatoryAttentionNeeded)
                 {
-                    <a asp-page="Close" asp-route-id="@Model.Id.ToString()" class="btn btn-outline-primary">Close</a>
+                    <a asp-page="Close" asp-route-id="@Model.Id" class="btn btn-outline-primary">Close</a>
                 }
                 @if (Model.UserCan[CaseFileOperation.ReopenCaseFile])
                 {
-                    <a asp-page="Reopen" asp-route-id="@Model.Id.ToString()" class="btn btn-outline-primary">Reopen</a>
+                    <a asp-page="Reopen" asp-route-id="@Model.Id" class="btn btn-outline-primary">Reopen</a>
                 }
             </div>
         </div>
@@ -432,7 +432,7 @@
                                                 @if (User.CanEdit(action))
                                                 {
                                                     <li>
-                                                        <a asp-page="EditAction/Index" asp-route-id="@action.Id.ToString()" class="dropdown-item">
+                                                        <a asp-page="EditAction/Index" asp-route-id="@action.Id" class="dropdown-item">
                                                             Edit details
                                                         </a>
                                                     </li>
@@ -440,7 +440,7 @@
                                                 @if (User.CanEditStipulatedPenalties(action))
                                                 {
                                                     <li>
-                                                        <a asp-page="StipulatedPenalties" asp-route-id="@action.Id.ToString()" class="dropdown-item">
+                                                        <a asp-page="StipulatedPenalties" asp-route-id="@action.Id" class="dropdown-item">
                                                             Add/edit stipulated penalties
                                                         </a>
                                                     </li>
@@ -448,7 +448,7 @@
                                                 @if (User.CanRequestReview(action))
                                                 {
                                                     <li>
-                                                        <a asp-page="RequestReview" asp-route-id="@action.Id.ToString()" class="dropdown-item">
+                                                        <a asp-page="RequestReview" asp-route-id="@action.Id" class="dropdown-item">
                                                             Submit for review
                                                         </a>
                                                     </li>
@@ -546,7 +546,7 @@
                                     @if (User.CanReview(action))
                                     {
                                         <div class="col-auto d-print-none">
-                                            <a asp-page="SubmitReview" asp-route-id="@action.Id.ToString()" class="btn btn-sm btn-success">
+                                            <a asp-page="SubmitReview" asp-route-id="@action.Id" class="btn btn-sm btn-success">
                                                 Submit review
                                             </a>
                                         </div>
@@ -1030,7 +1030,7 @@
         @if (Model.UserCan[CaseFileOperation.DeleteCaseFile])
         {
             <div class="mt-4 text-end d-print-none">
-                <a asp-page="Delete" asp-route-id="@Model.Id.ToString()"
+                <a asp-page="Delete" asp-route-id="@Model.Id"
                    class="btn btn-sm btn-link px-0 link-danger link-offset-2 link-underline-opacity-0 link-underline-opacity-75-hover">
                     Delete Enforcement Case
                 </a>
@@ -1092,6 +1092,7 @@
 
                         @if (User.CanRefreshEpaDataExchange())
                         {
+                            <hr />
                             <dl class="mt-2 mb-0 ms-sm-2">
                                 <dt>Trigger EPA data exchange for all enforcement data</dt>
                                 <dd>

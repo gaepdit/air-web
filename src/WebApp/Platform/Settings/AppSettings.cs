@@ -16,10 +16,11 @@ internal static partial class AppSettings
     public static OrganizationInfo OrganizationInfo { get; } = new();
     public static string? OrgNotificationsApiUrl { get; private set; }
 
+    [UsedImplicitly(ImplicitUseTargetFlags.Members)]
     public record DataDog
     {
-        public string? ClientToken { get; [UsedImplicitly] init; }
-        public string? ApplicationId { get; [UsedImplicitly] init; }
+        public string? ClientToken { get; init; }
+        public string? ApplicationId { get; init; }
     }
 }
 
@@ -27,7 +28,6 @@ internal static partial class AppSettings
 public record Support
 {
     public string? CustomerSupportEmail { get; init; }
-    public string? TechnicalSupportEmail { get; init; }
     public string? TechnicalSupportSite { get; init; }
     public Uri? TechnicalSupportSiteUrl => TechnicalSupportSite is null ? null : new Uri(TechnicalSupportSite);
 }

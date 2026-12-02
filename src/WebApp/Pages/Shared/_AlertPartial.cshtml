@@ -19,6 +19,9 @@
                 case DisplayMessage.AlertContext.Warning:
                     <partial name="Shared/_AppIconsPartial" model="@AppIcon.WarningIcon" />
                     break;
+
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
 
             <div class="ms-3">

@@ -18,7 +18,7 @@
         <div class="col-md-auto d-print-none ms-md-3">
             @if (Model.UserCan[CaseworkOperation.ManageDeletions])
             {
-                <a asp-page="Restore" asp-route-id="@Model.Item.Id.ToString()" class="btn btn-outline-warning">Restore</a>
+                <a asp-page="Restore" asp-route-id="@Model.Item.Id" class="btn btn-outline-warning">Restore</a>
             }
         </div>
     </div>
@@ -34,11 +34,11 @@
         <div class="col-md-auto d-print-none ms-md-3">
             @if (Model.UserCan[CaseworkOperation.Edit])
             {
-                <a asp-page="Edit" asp-route-id="@Model.Item.Id.ToString()" class="btn btn-outline-primary">Edit</a>
+                <a asp-page="Edit" asp-route-id="@Model.Item.Id" class="btn btn-outline-primary">Edit</a>
             }
             @if (Model.UserCan[CaseworkOperation.ManageDeletions])
             {
-                <a asp-page="Delete" asp-route-id="@Model.Item.Id.ToString()" class="btn btn-outline-danger ms-1">Delete</a>
+                <a asp-page="Delete" asp-route-id="@Model.Item.Id" class="btn btn-outline-danger ms-1">Delete</a>
             }
         </div>
     }
@@ -88,7 +88,7 @@
         <h2 class="h3">For Customer</h2>
     </div>
     <div class="col-md-auto d-print-none ms-md-3">
-        <a asp-page="../Customers/Details" asp-route-id="@Model.Item.Customer.Id.ToString()" class="btn btn-outline-primary">View</a>
+        <a asp-page="../Customers/Details" asp-route-id="@Model.Item.Customer.Id" class="btn btn-outline-primary">View</a>
     </div>
 </div>
 

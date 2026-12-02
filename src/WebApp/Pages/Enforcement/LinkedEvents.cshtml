@@ -81,7 +81,7 @@
                     {
                         <tr class="@(item.Id == Model.HighlightId ? "table-info border-info" : "")">
                             <th data-label="Tracking #" scope="row">
-                                <a asp-page="/Compliance/Work/Details" asp-route-id="@item.Id.ToString()"
+                                <a asp-page="/Compliance/Work/Details" asp-route-id="@item.Id"
                                    class="btn btn-sm btn-outline-primary ms-1 ms-md-0" target="_blank">
                                     @item.Id.ToString()
                                 </a>
@@ -140,7 +140,7 @@
                     {
                         <tr class="@(item.Id == Model.HighlightId ? "table-info border-info" : "")">
                             <th data-label="Tracking #" scope="row">
-                                <a asp-page="/Compliance/Work/Details" asp-route-id="@item.Id.ToString()"
+                                <a asp-page="/Compliance/Work/Details" asp-route-id="@item.Id"
                                    class="btn btn-sm btn-outline-primary ms-1 ms-md-0" target="_blank">
                                     @item.Id.ToString()
                                 </a>

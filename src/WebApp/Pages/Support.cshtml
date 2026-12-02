@@ -14,14 +14,15 @@
 
 @if (Model.ActiveUser)
 {
-    <p>For technical support, contact
-        <a href="@AppSettings.Support.TechnicalSupportSite" target="_blank" rel="noopener">EPD IT support</a>.
+    <p>
+        For technical support, please
+        <a href="@AppSettings.Support.TechnicalSupportSite" target="_blank" rel="noopener">open a support ticket</a>.
     </p>
 }
 
 <div class="callout callout-info">
     <small>
-        The Air Web application was developed by Georgia EPD-IT.<br />
+        This application was developed by Georgia EPD-IT.<br />
         @if (!string.IsNullOrEmpty(AppSettings.Version))
         {
             @:Current version: <em>@AppSettings.Version</em>

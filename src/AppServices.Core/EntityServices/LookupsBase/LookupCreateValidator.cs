@@ -22,10 +22,10 @@ public abstract class LookupCreateValidator<TCreateDto, TRepository, TEntity> : 
             .Cascade(CascadeMode.Stop)
             .NotEmpty()
             .Length(AppConstants.MinimumNameLength, AppConstants.MaximumNameLength)
-            .MustAsync(async (_, name, token) => await NotDuplicateName(name, token).ConfigureAwait(false))
+            .MustAsync(async (name, token) => await NotDuplicateName(name, token).ConfigureAwait(false))
             .WithMessage("The name entered already exists.");
     }
 
-    private async Task<bool> NotDuplicateName(string name, CancellationToken token = default) =>
+    private async Task<bool> NotDuplicateName(string name, CancellationToken token) =>
         await _repository.FindByNameAsync(name, token).ConfigureAwait(false) is null;
 }

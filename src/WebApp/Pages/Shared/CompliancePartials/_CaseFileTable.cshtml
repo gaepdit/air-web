@@ -51,7 +51,7 @@
         {
             <tr>
                 <th scope="row" data-label="Tracking #">
-                    <a asp-page="/Enforcement/Details" asp-route-id="@item.Id.ToString()"
+                    <a asp-page="/Enforcement/Details" asp-route-id="@item.Id"
                        class="@linkCss">@item.Id.ToString()</a>
                     @if (item.IsDeleted)
                     {

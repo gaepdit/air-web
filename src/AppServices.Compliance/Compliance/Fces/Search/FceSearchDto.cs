@@ -3,6 +3,7 @@ using AirWeb.AppServices.Core.Utilities;
 using GaEpd.AppLibrary.Extensions;
 using IaipDataService.Facilities;
 using System.ComponentModel;
+using System.Globalization;
 using System.Text.Json.Serialization;
 
 namespace AirWeb.AppServices.Compliance.Compliance.Fces.Search;
@@ -61,8 +62,8 @@ public record FceSearchDto : ISearchDto<FceSearchDto>, ISearchDto, IDeleteStatus
         { nameof(Year), Year.ToString() },
         { nameof(ReviewedBy), ReviewedBy },
         { nameof(Office), Office.ToString() },
-        { nameof(DateFrom), DateFrom?.ToString(DateTimeFormats.RouteValue) },
-        { nameof(DateTo), DateTo?.ToString(DateTimeFormats.RouteValue) },
+        { nameof(DateFrom), DateFrom?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
+        { nameof(DateTo), DateTo?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
         { nameof(Onsite), Onsite?.ToString() },
         { nameof(Notes), Notes },
     };
