@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.4] - 2026-12-04
+
+- Fixed: Deleted compliance monitoring items are excluded from FCE printouts.
+- Fixed searching for deleted FCEs and compliance monitoring items.
+
 ## [2026.11.20] - 2026-11-20
 
 - Fixed a bug where Enforcement Actions wouldn't get updated at EPA when the Air Programs or Pollutants were updated.
@@ -292,3 +297,4 @@
 [2026.10.28]: https://github.com/gaepdit/air-web/releases/tag/v2026.10.28
 [2026.11.5]: https://github.com/gaepdit/air-web/releases/tag/v2026.11.5
 [2026.11.20]: https://github.com/gaepdit/air-web/releases/tag/v2026.11.20
+[2026.12.4]: https://github.com/gaepdit/air-web/releases/tag/v2026.12.4
