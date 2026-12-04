@@ -93,8 +93,10 @@ public sealed class FceService(
                 await caseFileRepository.GetListAsync(caseFile =>
                         caseFile.FacilityId == facilityId &&
                         caseFile.EnforcementDate != null &&
-                        caseFile.EnforcementDate >= completedDate.AddYears(-Fce.ExtendedDataPeriod) &&
-                        caseFile.EnforcementDate <= completedDate,
+                        caseFile.EnforcementDate >=
+                        completedDate.AddYears(-Fce.ExtendedDataPeriod) &&
+                        caseFile.EnforcementDate <= completedDate &&
+                        !caseFile.IsDeleted,
                     includeProperties: [nameof(CaseFile.EnforcementActions)], token).ConfigureAwait(false)),
 
             Fees = await permitFeesService.GetAnnualFeesAsync(facilityId, completedDate, Fce.ExtendedDataPeriod)
@@ -106,7 +108,8 @@ public sealed class FceService(
 
         Expression<Func<TSource, bool>> FilterFor<TSource>() where TSource : ComplianceWork =>
             source => source.FacilityId == facilityId && source.EventDate <= completedDate &&
-                      source.EventDate >= completedDate.AddYears(-Fce.DataPeriod);
+                      source.EventDate >= completedDate.AddYears(-Fce.DataPeriod) &&
+                      !source.IsDeleted;
     }
 
     public async Task<SupportingDataDetails> GetSupportingDetailsAsync(FacilityId facilityId, DateOnly completedDate,
