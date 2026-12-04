@@ -8,11 +8,11 @@ public static class CommonFilters
 {
     public static Expression<Func<TEntity, bool>> ByDeletedStatus<TEntity>(
         this Expression<Func<TEntity, bool>> predicate,
-        DeleteStatus? input) where TEntity : IIsDeleted =>
+        SearchDeleteStatus? input) where TEntity : IIsDeleted =>
         input switch
         {
-            DeleteStatus.All => predicate,
-            DeleteStatus.Deleted => predicate.And(entity => entity.IsDeleted),
+            SearchDeleteStatus.All => predicate,
+            SearchDeleteStatus.Deleted => predicate.And(entity => entity.IsDeleted),
             _ => predicate.And(entity => !entity.IsDeleted),
         };
 

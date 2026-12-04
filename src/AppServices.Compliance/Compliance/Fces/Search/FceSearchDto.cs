@@ -14,7 +14,7 @@ public record FceSearchDto : ISearchDto<FceSearchDto>, ISearchDto, IDeleteStatus
     public string Sorting => Sort.GetDescription();
 
     [Display(Name = "Deletion Status")]
-    public DeleteStatus? DeleteStatus { get; set; }
+    public SearchDeleteStatus? DeleteStatus { get; set; }
 
     [Display(Name = "Facility AIRS Number")]
     [StringLength(9)]

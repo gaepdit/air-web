@@ -25,14 +25,14 @@ public sealed class FceSearchService(
 
     public Task<IPaginatedResult<FceSearchResultDto>> SearchAsync(FceSearchDto spec,
         PaginatedRequest paging, bool loadFacilities = true, CancellationToken token = default) =>
-        SearchAsync(spec, paging, loadFacilities, FceFilters.SearchPredicate, CompliancePolicies.ComplianceManager,
+        SearchAsync(spec, paging, loadFacilities, FceFilters.SearchPredicate, CompliancePolicies.ComplianceStaff,
             token);
 
     public Task<int> CountAsync(FceSearchDto spec, CancellationToken token = default) =>
-        CountAsync(spec, FceFilters.SearchPredicate, CompliancePolicies.ComplianceManager, token);
+        CountAsync(spec, FceFilters.SearchPredicate, CompliancePolicies.ComplianceStaff, token);
 
     public Task<IEnumerable<FceExportDto>> ExportAsync(FceSearchDto spec, CancellationToken token = default) =>
-        ExportAsync(spec, FceFilters.SearchPredicate, CompliancePolicies.ComplianceManager, token);
+        ExportAsync(spec, FceFilters.SearchPredicate, CompliancePolicies.ComplianceStaff, token);
 
     #region IDisposable,  IAsyncDisposable
 

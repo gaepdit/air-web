@@ -21,7 +21,7 @@ public interface IRouteValues
 
 public interface IDeleteStatus
 {
-    DeleteStatus? DeleteStatus { get; set; }
+    SearchDeleteStatus? DeleteStatus { get; set; }
 }
 
 public interface IClosedStatus
