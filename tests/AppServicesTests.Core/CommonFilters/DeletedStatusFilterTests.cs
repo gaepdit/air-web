@@ -6,7 +6,7 @@ namespace AppServicesTests.Core.CommonFilters;
 
 public class DeletedStatusFilterTests
 {
-    private static Func<SearchEntity, bool> GetPredicate(DeleteStatus? spec) =>
+    private static Func<SearchEntity, bool> GetPredicate(SearchDeleteStatus? spec) =>
         PredicateBuilder.True<SearchEntity>().ByDeletedStatus(spec).Compile();
 
     [Test]
@@ -31,7 +31,7 @@ public class DeletedStatusFilterTests
         var expected = SearchData;
 
         // Act
-        var result = SearchData.Where(GetPredicate(DeleteStatus.All)).ToList();
+        var result = SearchData.Where(GetPredicate(SearchDeleteStatus.All)).ToList();
 
         // Assert
         using var scope = new AssertionScope();
@@ -46,7 +46,7 @@ public class DeletedStatusFilterTests
         var expected = SearchData.Where(entity => entity.IsDeleted);
 
         // Act
-        var result = SearchData.Where(GetPredicate(DeleteStatus.Deleted)).ToList();
+        var result = SearchData.Where(GetPredicate(SearchDeleteStatus.Deleted)).ToList();
 
         // Assert
         using var scope = new AssertionScope();

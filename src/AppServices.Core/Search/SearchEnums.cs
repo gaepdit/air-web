@@ -26,7 +26,7 @@ public enum ClosedOpenAny
 // "Deleted" = only deleted records
 // "All" = both deleted and not-deleted records
 [JsonConverter(typeof(JsonStringEnumConverter))]
-public enum DeleteStatus
+public enum SearchDeleteStatus
 {
     Deleted = 0,
     All = 1,

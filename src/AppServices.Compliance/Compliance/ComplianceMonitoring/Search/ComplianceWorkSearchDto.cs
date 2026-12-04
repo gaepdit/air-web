@@ -19,7 +19,7 @@ public record ComplianceWorkSearchDto : ISearchDto<ComplianceWorkSearchDto>, ISe
     public ClosedOpenAny? Closed { get; init; }
 
     [Display(Name = "Deletion Status")]
-    public DeleteStatus? DeleteStatus { get; set; }
+    public SearchDeleteStatus? DeleteStatus { get; set; }
 
     // == Work types ==
 

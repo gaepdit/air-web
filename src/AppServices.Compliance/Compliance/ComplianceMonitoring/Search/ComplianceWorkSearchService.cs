@@ -28,14 +28,14 @@ public sealed class ComplianceWorkSearchService(
     public Task<IPaginatedResult<ComplianceWorkSearchResultDto>> SearchAsync(ComplianceWorkSearchDto spec,
         PaginatedRequest paging, bool loadFacilities = true, CancellationToken token = default) =>
         SearchAsync(spec, paging, loadFacilities, ComplianceWorkFilters.SearchPredicate,
-            CompliancePolicies.ComplianceManager, token);
+            CompliancePolicies.ComplianceStaff, token);
 
     public Task<int> CountAsync(ComplianceWorkSearchDto spec, CancellationToken token = default) =>
-        CountAsync(spec, ComplianceWorkFilters.SearchPredicate, CompliancePolicies.ComplianceManager, token);
+        CountAsync(spec, ComplianceWorkFilters.SearchPredicate, CompliancePolicies.ComplianceStaff, token);
 
     public Task<IEnumerable<ComplianceWorkExportDto>> ExportAsync(ComplianceWorkSearchDto spec,
         CancellationToken token = default) =>
-        ExportAsync(spec, ComplianceWorkFilters.SearchPredicate, CompliancePolicies.ComplianceManager, token);
+        ExportAsync(spec, ComplianceWorkFilters.SearchPredicate, CompliancePolicies.ComplianceStaff, token);
 
     #region IDisposable,  IAsyncDisposable
 

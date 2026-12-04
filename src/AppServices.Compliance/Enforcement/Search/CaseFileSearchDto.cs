@@ -16,7 +16,7 @@ public record CaseFileSearchDto : ISearchDto<CaseFileSearchDto>, ISearchDto, IDe
     // == Statuses ==
 
     [Display(Name = "Deletion Status")]
-    public DeleteStatus? DeleteStatus { get; set; }
+    public SearchDeleteStatus? DeleteStatus { get; set; }
 
     [Display(Name = "Open/Closed")]
     public ClosedOpenAny? Closed { get; init; }
