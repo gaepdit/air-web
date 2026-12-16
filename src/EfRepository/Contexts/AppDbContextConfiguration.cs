@@ -11,10 +11,8 @@ using AirWeb.Domain.Sbeap.Entities.Cases;
 using AirWeb.Domain.Sbeap.Entities.Contacts;
 using GaEpd.AppLibrary.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using System.Diagnostics.CodeAnalysis;
-using System.Text.Json;
 
 namespace AirWeb.EfRepository.Contexts;
 
@@ -263,35 +261,6 @@ internal static class AppDbContextConfiguration
         // Ref: https://learn.microsoft.com/en-us/ef/core/modeling/complex-types?tabs=data-annotations#mapping-complex-types-to-json
         builder.Entity<ApplicationUser>(entityTypeBuilder => entityTypeBuilder
             .ComplexProperty(user => user.Preferences, propertyBuilder => propertyBuilder.ToJson()));
-
-        return builder;
-    }
-
-    internal static ModelBuilder ConfigureCollectionPropertySerialization(this ModelBuilder builder)
-    {
-        // Ref: https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions?tabs=data-annotations#collections-of-primitives
-
-        // Case File pollutants: `List<string>`
-        builder.Entity<CaseFile>()
-            .Property(e => e.PollutantIds)
-            .HasConversion(
-                original => JsonSerializer.Serialize(original, JsonSerializerOptions.Default),
-                serialized => JsonSerializer.Deserialize<List<string>>(serialized, JsonSerializerOptions.Default)!,
-                new ValueComparer<ICollection<string>>(
-                    (c1, c2) => c1 != null && c2 != null && c1.SequenceEqual(c2),
-                    c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
-                    c => c.ToList()));
-
-        // Case File air programs: `List<string>`
-        builder.Entity<CaseFile>()
-            .Property(e => e.AirProgramCodes)
-            .HasConversion(
-                original => JsonSerializer.Serialize(original, JsonSerializerOptions.Default),
-                serialized => JsonSerializer.Deserialize<List<string>>(serialized, JsonSerializerOptions.Default)!,
-                new ValueComparer<ICollection<string>>(
-                    (c1, c2) => c1 != null && c2 != null && c1.SequenceEqual(c2),
-                    c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
-                    c => c.ToList()));
 
         return builder;
     }
