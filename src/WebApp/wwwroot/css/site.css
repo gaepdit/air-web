@@ -127,11 +127,6 @@
     box-shadow: 0 0 0 .25rem hsla(var(--base-hue), 10%, 100%, .57);
 }
 
-/* Dark mode fix for table rows with "secondary" background color */
-.table > :not(caption) > .bg-secondary-subtle > * {
-    background-color: var(--bs-secondary-bg-subtle) !important;
-}
-
 /* Adjust font sizing
 -------------------------------------------------- */
 html {
@@ -146,10 +141,21 @@ html {
 
 /* Fix color accessibility
 -------------------------------------------------- */
+html:not([data-bs-theme="dark"]) .btn-primary {
+    --bs-btn-color: hsl(0, 0%, 100%);
+    --bs-btn-bg: hsl(210, 76%, 43%);
+    --bs-btn-border-color: hsl(210, 76%, 38%);
+}
+
+html:not([data-bs-theme="dark"]) .text-danger-emphasis {
+    color: hsl(355, 70%, 54%) !important;
+}
+
 html:not([data-bs-theme="dark"]) .bg-dark-subtle .text-danger-emphasis {
     color: hsl(355, 98%, 24%) !important;
 }
 
+/* Fixes for warning links/text */
 .link-warning, .text-warning {
     color: rgb(145, 107, 0) !important;
 }
@@ -171,7 +177,12 @@ html:not([data-bs-theme="dark"]) .bg-dark-subtle .text-danger-emphasis {
     text-decoration-color: rgb(229, 174, 8) !important;
 }
 
-/* Accessibility fixes for outlined buttons */
+/* Fixes for table rows with "secondary" background color in dark mode */
+.table > :not(caption) > .bg-secondary-subtle > * {
+    background-color: var(--bs-secondary-bg-subtle) !important;
+}
+
+/* Fixes for outlined buttons */
 html:not([data-bs-theme="dark"]) .btn-outline-warning {
     --bs-btn-color: oklch(0.6 0.17 84.92);
     --bs-btn-border-color: oklch(0.75 0.17 84.92);
