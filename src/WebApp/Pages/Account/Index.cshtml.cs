@@ -28,9 +28,15 @@ public class AccountIndexModel([FromServices] IStaffService staffService) : Page
         return Page();
     }
 
-    public async Task<IActionResult> OnPostAsync(ThemePreference theme)
+    public async Task<IActionResult> OnPostThemeAsync(ThemePreference theme)
     {
         await staffService.UpdateThemePreferenceAsync(theme);
+        return RedirectToPage();
+    }
+
+    public async Task<IActionResult> OnPostSnowAsync(string? enable)
+    {
+        await staffService.UpdateSnowPreferenceAsync(enable != null);
         return RedirectToPage();
     }
 }

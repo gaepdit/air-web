@@ -1,11 +1,15 @@
 ﻿@using AirWeb.AppServices.Core.EntityServices.Staff
+@using AirWeb.Domain.Core.Entities
 @inject IStaffService StaffService
 @{
     var displayMessages = TempData.GetDisplayMessages();
     var themePreference = "auto";
+    var snowEnabled = false;
     if (User.Identity?.IsAuthenticated == true)
     {
-        themePreference = (await StaffService.GetPreferencesAsync()).Theme.GetDescription();
+        var prefs = await StaffService.GetPreferencesAsync();
+        themePreference = prefs.Theme.GetDescription();
+        snowEnabled = UserPreferences.IsSnowFallDate() && (prefs.EnableSnowFall ?? true);
     }
 }
 <!DOCTYPE html>
@@ -72,7 +76,10 @@
     </div>
 </footer>
 
-<partial name="_SnowPartial" />
+@if (snowEnabled)
+{
+    <partial name="_SnowPartial" />
+}
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 @if (!ViewData.ContainsKey("NoValidate"))

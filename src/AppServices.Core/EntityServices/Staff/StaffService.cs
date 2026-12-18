@@ -39,6 +39,7 @@ public interface IStaffService : IDisposable, IAsyncDisposable
     Task<IdentityResult> UpdateAsync(string id, StaffUpdateDto resource);
     Task<UserPreferences> GetPreferencesAsync();
     Task UpdateThemePreferenceAsync(ThemePreference theme);
+    Task UpdateSnowPreferenceAsync(bool enable);
 }
 
 public sealed class StaffService(
@@ -198,6 +199,15 @@ public sealed class StaffService(
                    ?? throw new CurrentUserNotFoundException();
 
         user.Preferences.Theme = theme;
+        await userManager.UpdateAsync(user).ConfigureAwait(false);
+    }
+
+    public async Task UpdateSnowPreferenceAsync(bool enable)
+    {
+        var user = await userService.GetCurrentUserAsync().ConfigureAwait(false)
+                   ?? throw new CurrentUserNotFoundException();
+
+        user.Preferences.EnableSnowFall = enable;
         await userManager.UpdateAsync(user).ConfigureAwait(false);
     }
 
