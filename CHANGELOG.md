@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026.12.18] - 2026-12-18
+
+- Added a snow effect in winter.
+- Fixed some accessibility issues.
+
 ## [2026.12.4] - 2026-12-04
 
 - Fixed: Deleted compliance monitoring items are excluded from FCE printouts.
