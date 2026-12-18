@@ -127,11 +127,6 @@
     box-shadow: 0 0 0 .25rem hsla(var(--base-hue), 10%, 100%, .57);
 }
 
-/* Dark mode fix for table rows with "secondary" background color */
-.table > :not(caption) > .bg-secondary-subtle > * {
-    background-color: var(--bs-secondary-bg-subtle) !important;
-}
-
 /* Adjust font sizing
 -------------------------------------------------- */
 html {
@@ -146,10 +141,21 @@ html {
 
 /* Fix color accessibility
 -------------------------------------------------- */
+html:not([data-bs-theme="dark"]) .btn-primary {
+    --bs-btn-color: hsl(0, 0%, 100%);
+    --bs-btn-bg: hsl(210, 76%, 43%);
+    --bs-btn-border-color: hsl(210, 76%, 38%);
+}
+
+html:not([data-bs-theme="dark"]) .text-danger-emphasis {
+    color: hsl(355, 70%, 54%) !important;
+}
+
 html:not([data-bs-theme="dark"]) .bg-dark-subtle .text-danger-emphasis {
     color: hsl(355, 98%, 24%) !important;
 }
 
+/* Fixes for warning links/text */
 .link-warning, .text-warning {
     color: rgb(145, 107, 0) !important;
 }
@@ -171,7 +177,12 @@ html:not([data-bs-theme="dark"]) .bg-dark-subtle .text-danger-emphasis {
     text-decoration-color: rgb(229, 174, 8) !important;
 }
 
-/* Accessibility fixes for outlined buttons */
+/* Fixes for table rows with "secondary" background color in dark mode */
+.table > :not(caption) > .bg-secondary-subtle > * {
+    background-color: var(--bs-secondary-bg-subtle) !important;
+}
+
+/* Fixes for outlined buttons */
 html:not([data-bs-theme="dark"]) .btn-outline-warning {
     --bs-btn-color: oklch(0.6 0.17 84.92);
     --bs-btn-border-color: oklch(0.75 0.17 84.92);
@@ -419,18 +430,6 @@ a[target].no-external-link::after {
 
 /* Banner for test site
 -------------------------------------------------- */
-@property --banner {
-    initial-value: 0px;
-    syntax: "<length>";
-    inherits: false;
-}
-
-@keyframes banner {
-    to {
-        --banner: 20px;
-    }
-}
-
 .banner-test-site {
     position: fixed;
     width: 100%;
@@ -447,13 +446,7 @@ a[target].no-external-link::after {
     background: repeating-linear-gradient(135deg, hsl(50, 90%, 64%) var(--banner), hsl(50, 90%, 64%) calc(var(--banner) + 10px), hsl(50, 100%, 75%) calc(var(--banner) + 10px), hsl(50, 100%, 75%) calc(var(--banner) + 20px));
     box-shadow: 0 3px 7px oklch(0.65 0.13 90.74 / 0.4);
     padding: 1px 0;
-    animation: banner 3s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .banner-test-site {
-        animation: none;
-    }
+    animation: banner 5s linear infinite;
 }
 
 .banner-test-site ~ header {
@@ -463,7 +456,7 @@ a[target].no-external-link::after {
 [data-bs-theme="dark"] .banner-test-site {
     color: hsl(var(--base-hue), 0%, 100%);
     text-shadow: 0 0 6px #000;
-    background: repeating-linear-gradient(135deg, hsl(50, 90%, 36%), hsl(50, 90%, 36%) 10px, hsl(50, 40%, 25%) 10px, hsl(50, 40%, 25%) 20px);
+    background: repeating-linear-gradient(135deg, hsl(50, 90%, 36%) var(--banner), hsl(50, 90%, 36%) 10px calc(var(--banner) + 10px), hsl(50, 40%, 25%) calc(var(--banner) + 10px), hsl(50, 40%, 25%) calc(var(--banner) + 20px));
     box-shadow: 0 3px 7px oklch(0.18 0.03 91.75 / 0.8);
 }
 
@@ -471,6 +464,25 @@ a[target].no-external-link::after {
    See: https://www.bram.us/2020/03/01/prevent-content-from-being-hidden-underneath-a-fixed-header-by-using-scroll-margin-top/ */
 :target {
     scroll-margin-top: 1.5rem;
+}
+
+/* Banner animation */
+@property --banner {
+    initial-value: 0px;
+    syntax: "<length>";
+    inherits: false;
+}
+
+@keyframes banner {
+    to {
+        --banner: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-test-site {
+        animation: none;
+    }
 }
 
 /* Accordion
