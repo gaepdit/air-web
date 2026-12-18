@@ -18,7 +18,7 @@ namespace AirWeb.EfRepository.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.10")
+                .HasAnnotation("ProductVersion", "10.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -195,7 +195,7 @@ namespace AirWeb.EfRepository.Migrations
                     b.Property<int?>("ActionNumber")
                         .HasColumnType("int");
 
-                    b.Property<string>("AirProgramCodes")
+                    b.PrimitiveCollection<string>("AirProgramCodes")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -268,7 +268,7 @@ namespace AirWeb.EfRepository.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("PeriodStart");
 
-                    b.Property<string>("PollutantIds")
+                    b.PrimitiveCollection<string>("PollutantIds")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

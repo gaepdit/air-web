@@ -124,10 +124,10 @@ public class CaseFile : ClosableEntity<int>, INotes, IDataExchangeAction, IComme
     // Programs & pollutants
     // are required if the data exchange is enabled.
     public ICollection<Pollutant> GetPollutants() => PollutantIds.AsPollutants();
-    public List<string> PollutantIds { get; } = [];
+    public List<string> PollutantIds { get; init; } = [];
 
     public ICollection<AirProgram> GetAirPrograms() => AirProgramCodes.AsAirPrograms();
-    public List<string> AirProgramCodes { get; } = [];
+    public List<string> AirProgramCodes { get; init; } = [];
 
     public bool MissingData =>
         !IsClosed && ActionNumber.HasValue && // Is reportable (compliance event types notwithstanding)

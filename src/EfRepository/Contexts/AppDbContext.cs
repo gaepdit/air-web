@@ -104,7 +104,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
             .ConfigureImpliedAddedChildEntities()
             .ConfigureLookupTableNameMaxLength()
             .ConfigureComplexProperties()
-            .ConfigureCollectionPropertySerialization()
             .ConfigureDataExchangeIndexes()
             .ConfigureModelManagedData()
             .ConfigureTemporalTables();
