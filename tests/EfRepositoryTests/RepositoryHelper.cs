@@ -1,197 +1,72 @@
-﻿using AirWeb.Domain.Sbeap.Entities.Cases;
-using AirWeb.Domain.Sbeap.Entities.Contacts;
-using AirWeb.Domain.Sbeap.Entities.Customers;
-using AirWeb.EfRepository.CommonRepositories;
+﻿using AirWeb.EfRepository.CommonRepositories;
 using AirWeb.EfRepository.ComplianceRepositories;
 using AirWeb.EfRepository.Contexts;
 using AirWeb.EfRepository.Contexts.SeedDevData;
 using AirWeb.EfRepository.SbeapRepositories;
 using GaEpd.AppLibrary.Domain.Entities;
+using GaEpd.AppLibrary.Domain.Repositories.EFRepository;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.CompilerServices;
-using TestSupport.EfHelpers;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace EfRepositoryTests;
 
-/// <summary>
-/// <para>
-/// This class can be used to create a new database for each unit test.
-/// </para>
-/// <para>
-/// Use the <see cref="CreateRepositoryHelper"/> method to set up a Sqlite database.
-/// </para>
-/// <para>
-/// If SQL Server-specific features need to be tested, then use <see cref="CreateSqlServerRepositoryHelper"/>.
-/// </para>
-/// </summary>
 public sealed class RepositoryHelper : IDisposable, IAsyncDisposable
 {
-    public AppDbContext Context { get; private set; } = null!;
+    private readonly AppDbContext _context;
 
-    private readonly DbContextOptions<AppDbContext> _options;
+    private RepositoryHelper(DbContextOptions<AppDbContext> options) => _context = new AppDbContext(options);
 
-    /// <summary>
-    /// Constructor used by <see cref="CreateRepositoryHelper"/>.
-    /// </summary>
-    private RepositoryHelper()
+    public static async Task<RepositoryHelper> CreateAsync()
     {
-        _options = SqliteInMemory.CreateOptions<AppDbContext>(
-            // Uncomment the following line to log SQL statements:
-            // builder => builder.LogTo(Console.WriteLine, events: [RelationalEventId.CommandExecuted])
-            // Uncomment the following line for detailed errors:
-            // builder => builder.EnableDetailedErrors().EnableSensitiveDataLogging()
-        );
-        using var context = new AppDbContext(_options);
-        context.Database.EnsureClean();
-        DbSeedDataHelpers.SeedAllData(context);
+        const string connString = "Server=(localdb)\\MSSQLLocalDB;Integrated Security=true;Database=AirWebUnitTests";
+
+        var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlServer(connString)
+            .LogTo(Console.WriteLine, events: [RelationalEventId.CommandExecuted])
+            .EnableDetailedErrors().EnableSensitiveDataLogging();
+        var options = optionsBuilder.Options;
+
+        await using var context = new AppDbContext(options);
+        await context.Database.EnsureDeletedAsync();
+        await context.Database.EnsureCreatedAsync();
+        await context.SeedAllData();
+
+        return new RepositoryHelper(options);
     }
 
-    /// <summary>
-    /// Constructor used by <see cref="CreateSqlServerRepositoryHelper"/>.
-    /// </summary>
-    /// <param name="callingClass">The class of the unit test method requesting the Repository Helper.</param>
-    /// <param name="callingMember">The unit test method requesting the Repository Helper.</param>
-    private RepositoryHelper(object callingClass, string callingMember)
-    {
-        _options = callingClass.CreateUniqueMethodOptions<AppDbContext>(builder: builder =>
-            {
-                builder.UseSqlServer();
-#pragma warning disable S125
-                // Uncomment the following line to log SQL statements:
-                // builder.LogTo(Console.WriteLine, events: [RelationalEventId.CommandExecuted]);
-#pragma warning restore S125
-            },
-            callingMember);
-        using var context = new AppDbContext(_options);
-        context.Database.EnsureClean();
-        DbSeedDataHelpers.SeedAllData(context);
-    }
+    public FceRepository GetFceRepository() => new(_context);
+    public CaseFileRepository GetCaseFileRepository() => new(_context);
+    public EnforcementActionRepository GetEnforcementActionRepository() => new(_context);
+    public ComplianceWorkRepository GetComplianceWorkRepository() => new(_context);
+    public OfficeRepository GetOfficeRepository() => new(_context);
+    public FceCommentRepository GetFceCommentRepository() => new(_context);
+    public CaseworkRepository GetCaseworkRepository() => new(_context);
+    public CustomerRepository GetCustomerRepository() => new(_context);
+    public ContactRepository GetContactRepository() => new(_context);
 
-    /// <summary>
-    /// Creates a new Sqlite database and returns a RepositoryHelper.
-    /// </summary>
-    /// <example>
-    /// <para>
-    /// Create an instance of a <c>RepositoryHelper</c> and a <c>Repository</c> like this:
-    /// </para>
-    /// <code>
-    /// using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
-    /// using var repository = repositoryHelper.GetOfficeRepository();
-    /// </code>
-    /// </example>
-    /// <returns>A <see cref="RepositoryHelper"/> with an empty Sqlite database.</returns>
-    public static RepositoryHelper CreateRepositoryHelper() => new();
+    public void Dispose() => _context.Dispose();
+    public async ValueTask DisposeAsync() => await _context.DisposeAsync();
+}
 
-    /// <summary>
-    /// <para>
-    /// Creates a SQL Server database and returns a RepositoryHelper. Use of this method requires that
-    /// an "appsettings.json" exists in the project root with a connection string named "UnitTestConnection".
-    /// </para>
-    /// <para>
-    /// (The "<c>callingClass</c>" and "<c>callingMember</c>" parameters are used to generate a unique
-    /// database for each unit test method.)
-    /// </para>
-    /// </summary>
-    /// <example>
-    /// <para>
-    /// Create an instance of a <c>RepositoryHelper</c> and a <c>Repository</c> like this:
-    /// </para>
-    /// <code>
-    /// using var repositoryHelper = RepositoryHelper.CreateSqlServerRepositoryHelper(this);
-    /// using var repository = repositoryHelper.GetOfficeRepository();
-    /// </code>
-    /// </example>
-    /// <param name="callingClass">
-    /// Enter "<c>this</c>". The class of the unit test method requesting the Repository Helper.
-    /// </param>
-    /// <param name="callingMember">
-    /// Do not enter. The unit test method requesting the Repository Helper. This is filled in by the compiler.
-    /// </param>
-    /// <returns>A <see cref="RepositoryHelper"/> with a clean SQL Server database.</returns>
-    public static RepositoryHelper CreateSqlServerRepositoryHelper(
-        object callingClass, [CallerMemberName] string callingMember = "") =>
-        new(callingClass, callingMember);
-
-    /// <summary>
-    /// Stops tracking all currently tracked entities.
-    /// See https://github.com/JonPSmith/EfCore.TestSupport/wiki/Using-SQLite-in-memory-databases#1-best-approach-one-instance-and-use-changetrackerclear
-    /// </summary>
-    public void ClearChangeTracker() => Context.ChangeTracker.Clear();
-
-    /// <summary>
-    /// Deletes all data from the EF database table for the specified entity.
-    /// </summary>
-    /// <typeparam name="TEntity">The entity whose data is to be deleted.</typeparam>
-    /// <typeparam name="TKey">The type of the primary key.</typeparam>
-    public async Task ClearTableAsync<TEntity, TKey>()
+public static class RepositoryHelperExtensions
+{
+    public static async Task ClearTableAsync<TEntity, TKey, TContext>(
+        this BaseRepository<TEntity, TKey, TContext> repository)
         where TEntity : Entity<TKey>
         where TKey : IEquatable<TKey>
+        where TContext : DbContext
     {
-        Context.RemoveRange(Context.Set<TEntity>());
-        await Context.SaveChangesAsync();
-        ClearChangeTracker();
+        repository.Context.RemoveRange(repository.Context.Set<TEntity>());
+        await repository.Context.SaveChangesAsync();
+        repository.Context.ChangeTracker.Clear();
     }
 
-    public FceRepository GetFceRepository()
+    public static void ClearChangeTracker<TEntity, TKey, TContext>(
+        this BaseRepository<TEntity, TKey, TContext> repository)
+        where TEntity : class, IEntity<TKey>
+        where TKey : IEquatable<TKey>
+        where TContext : DbContext
     {
-        Context = new AppDbContext(_options);
-        return new FceRepository(Context);
+        repository.Context.ChangeTracker.Clear();
     }
-
-    public CaseFileRepository GetCaseFileRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new CaseFileRepository(Context);
-    }
-
-    public EnforcementActionRepository GetEnforcementActionRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new EnforcementActionRepository(Context);
-    }
-
-    public ComplianceWorkRepository GetComplianceWorkRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new ComplianceWorkRepository(Context);
-    }
-
-    public NotificationTypeRepository GetNotificationTypeRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new NotificationTypeRepository(Context);
-    }
-
-    public OfficeRepository GetOfficeRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new OfficeRepository(Context);
-    }
-
-    public FceCommentRepository GetFceCommentRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new FceCommentRepository(Context);
-    }
-
-    public ICaseworkRepository GetCaseworkRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new CaseworkRepository(Context);
-    }
-
-    public ICustomerRepository GetCustomerRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new CustomerRepository(Context);
-    }
-
-    public IContactRepository GetContactRepository()
-    {
-        Context = new AppDbContext(_options);
-        return new ContactRepository(Context);
-    }
-
-    public void Dispose() => Context.Dispose();
-    public async ValueTask DisposeAsync() => await Context.DisposeAsync();
 }

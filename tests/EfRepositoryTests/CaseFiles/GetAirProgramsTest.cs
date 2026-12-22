@@ -11,7 +11,7 @@ public class GetAirProgramsTest
     private CaseFileRepository _repository;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetCaseFileRepository();
+    public async Task SetUp() => _repository = (await RepositoryHelper.CreateAsync()).GetCaseFileRepository();
 
     [TearDown]
     public void TearDown() => _repository.Dispose();
