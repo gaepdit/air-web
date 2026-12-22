@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.12.22] - 2026-12-22
+
+- Updated software framework.
+
 ## [2026.12.18] - 2026-12-18
 
 - Added a snow effect in winter.
@@ -303,3 +307,5 @@
 [2026.11.5]: https://github.com/gaepdit/air-web/releases/tag/v2026.11.5
 [2026.11.20]: https://github.com/gaepdit/air-web/releases/tag/v2026.11.20
 [2026.12.4]: https://github.com/gaepdit/air-web/releases/tag/v2026.12.4
+[2026.12.18]: https://github.com/gaepdit/air-web/releases/tag/v2026.12.18
+[2026.12.22]: https://github.com/gaepdit/air-web/releases/tag/v2026.12.22
