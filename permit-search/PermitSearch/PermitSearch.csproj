@@ -1,10 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
     <PropertyGroup>
         <InformationalVersion>2026.10.22</InformationalVersion>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
     </PropertyGroup>
+    
     <ItemGroup>
-        <PackageReference Include="ZLogger" />
+        <PackageReference Include="ZLogger" Version="2.6.2" />
     </ItemGroup>
+
     <ItemGroup>
         <None Update="Properties\PublishProfiles\*.pubxml">
             <CopyToOutputDirectory>Never</CopyToOutputDirectory>
@@ -12,6 +18,7 @@
             <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
         </None>
     </ItemGroup>
+
     <ItemGroup>
         <MsDeploySkipRules Include="SkipAppSettings">
             <ObjectName>filePath</ObjectName>
