@@ -9,7 +9,6 @@
         <PackageVersion Include="Azure.Identity" Version="1.21.0" />
         <PackageVersion Include="ClosedXML" Version="0.105.1" />
         <PackageVersion Include="Dapper" Version="2.1.100" />
-        <PackageVersion Include="EfCore.TestSupport" Version="10.0.0" />
         <PackageVersion Include="FluentValidation" Version="12.2.0" />
         <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
         <PackageVersion Include="GaEpd.AppLibrary" Version="7.4.0" />

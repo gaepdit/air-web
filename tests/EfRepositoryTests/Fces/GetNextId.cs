@@ -1,4 +1,3 @@
-using AirWeb.Domain.Compliance.ComplianceEntities.Fces;
 using AirWeb.EfRepository.ComplianceRepositories;
 
 namespace EfRepositoryTests.Fces;
@@ -11,10 +10,10 @@ public class GetNextId
     public void TearDown() => _repository.Dispose();
 
     [Test]
-    public void GivenExistingItems_ReturnsNull()
+    public async Task GivenExistingItems_ReturnsNull()
     {
         // Arrange
-        _repository = RepositoryHelper.CreateRepositoryHelper().GetFceRepository();
+        _repository = (await RepositoryHelper.CreateAsync()).GetFceRepository();
 
         // Act
         var result = _repository.GetNextId();
@@ -28,9 +27,8 @@ public class GetNextId
     public async Task GivenEmptyItems_ReturnsNull()
     {
         // Arrange
-        var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
-        _repository = repositoryHelper.GetFceRepository();
-        await repositoryHelper.ClearTableAsync<Fce, int>();
+        _repository = (await RepositoryHelper.CreateAsync()).GetFceRepository();
+        await _repository.ClearTableAsync();
 
         // Act
         var result = _repository.GetNextId();

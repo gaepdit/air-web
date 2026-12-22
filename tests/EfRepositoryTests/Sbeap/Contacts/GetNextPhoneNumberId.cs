@@ -1,13 +1,13 @@
-using AirWeb.Domain.Sbeap.Entities.Contacts;
+using AirWeb.EfRepository.SbeapRepositories;
 
 namespace EfRepositoryTests.Sbeap.Contacts;
 
 public class GetNextPhoneNumberId
 {
-    private IContactRepository _repository = null!;
+    private ContactRepository _repository = null!;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetContactRepository();
+    public async Task SetUp() => _repository = (await RepositoryHelper.CreateAsync()).GetContactRepository();
 
     [TearDown]
     public async Task TearDown() => await _repository.DisposeAsync();

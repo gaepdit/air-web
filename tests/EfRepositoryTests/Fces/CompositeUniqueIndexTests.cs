@@ -12,32 +12,32 @@ public class CompositeUniqueIndexTests
     public async Task Insert_DifferentFacilitiesSameActionNumber_Succeeds()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
         await using var repository = repositoryHelper.GetFceRepository();
-        await repositoryHelper.ClearTableAsync<Fce, int>();
+        await repository.ClearTableAsync();
 
-        var fce1 = new Fce(null, (FacilityId)"00199998", 2020, null) { ActionNumber = 1 };
-        var fce2 = new Fce(null, (FacilityId)"00199999", 2020, null) { ActionNumber = 1 };
+        var fce1 = new Fce(null, (FacilityId)"00199998", 2020) { ActionNumber = 1 };
+        var fce2 = new Fce(null, (FacilityId)"00199999", 2020) { ActionNumber = 1 };
 
         // Act
         await repository.InsertAsync(fce1);
         await repository.InsertAsync(fce2);
 
         // Assert - both should be saved successfully
-        repositoryHelper.ClearChangeTracker();
-        (await repositoryHelper.Context.Set<Fce>().CountAsync(f => f.ActionNumber == 1)).Should().Be(2);
+        repository.ClearChangeTracker();
+        (await repository.Context.Set<Fce>().CountAsync(f => f.ActionNumber == 1)).Should().Be(2);
     }
 
     [Test]
     public async Task Insert_SameFacilitySameActionNumber_Fails()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
         await using var repository = repositoryHelper.GetFceRepository();
-        await repositoryHelper.ClearTableAsync<Fce, int>();
+        await repository.ClearTableAsync();
 
-        var fce1 = new Fce(null, _facilityId, 2020, null) { ActionNumber = 1 };
-        var fce2 = new Fce(null, _facilityId, 2021, null) { ActionNumber = 1 };
+        var fce1 = new Fce(null, _facilityId, 2020) { ActionNumber = 1 };
+        var fce2 = new Fce(null, _facilityId, 2021) { ActionNumber = 1 };
 
         // Act
         await repository.InsertAsync(fce1);
@@ -51,20 +51,20 @@ public class CompositeUniqueIndexTests
     public async Task Insert_SameFacilityDifferentActionNumber_Succeeds()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
         await using var repository = repositoryHelper.GetFceRepository();
-        await repositoryHelper.ClearTableAsync<Fce, int>();
+        await repository.ClearTableAsync();
 
-        var fce1 = new Fce(null, _facilityId, 2020, null) { ActionNumber = 1 };
-        var fce2 = new Fce(null, _facilityId, 2021, null) { ActionNumber = 2 };
+        var fce1 = new Fce(null, _facilityId, 2020) { ActionNumber = 1 };
+        var fce2 = new Fce(null, _facilityId, 2021) { ActionNumber = 2 };
 
         // Act
         await repository.InsertAsync(fce1);
         await repository.InsertAsync(fce2);
 
         // Assert - both should be saved successfully
-        repositoryHelper.ClearChangeTracker();
-        (await repositoryHelper.Context.Set<Fce>()
+        repository.ClearChangeTracker();
+        (await repository.Context.Set<Fce>()
             .CountAsync(f => f.FacilityId == _facilityId.ToString())).Should().Be(2);
     }
 
@@ -72,20 +72,20 @@ public class CompositeUniqueIndexTests
     public async Task Insert_NullActionNumbers_Succeeds()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
         await using var repository = repositoryHelper.GetFceRepository();
-        await repositoryHelper.ClearTableAsync<Fce, int>();
+        await repository.ClearTableAsync();
 
-        var fce1 = new Fce(null, _facilityId, 2020, null) { ActionNumber = null };
-        var fce2 = new Fce(null, _facilityId, 2021, null) { ActionNumber = null };
+        var fce1 = new Fce(null, _facilityId, 2020) { ActionNumber = null };
+        var fce2 = new Fce(null, _facilityId, 2021) { ActionNumber = null };
 
         // Act
         await repository.InsertAsync(fce1);
         await repository.InsertAsync(fce2);
 
         // Assert - both should be saved successfully (null values don't violate unique constraint)
-        repositoryHelper.ClearChangeTracker();
-        (await repositoryHelper.Context.Set<Fce>()
+        repository.ClearChangeTracker();
+        (await repository.Context.Set<Fce>()
             .CountAsync(f => f.FacilityId == _facilityId.ToString() && f.ActionNumber == null)).Should().Be(2);
     }
 }

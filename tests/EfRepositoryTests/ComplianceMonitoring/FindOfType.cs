@@ -9,7 +9,7 @@ public class FindOfType
     private ComplianceWorkRepository _repository = null!;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetComplianceWorkRepository();
+    public async Task SetUp() => _repository = (await RepositoryHelper.CreateAsync()).GetComplianceWorkRepository();
 
     [TearDown]
     public void TearDown() => _repository.Dispose();

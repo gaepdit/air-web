@@ -90,8 +90,7 @@ internal static class DataPersistence
                 await using var migrationContext = new AppDbContext(GetMigrationDbOpts(builder.Configuration).Options);
                 await migrationContext.Database.EnsureDeletedAsync();
                 await migrationContext.Database.EnsureCreatedAsync();
-
-                DbSeedDataHelpers.SeedAllData(migrationContext);
+                await migrationContext.SeedAllData();
             }
         }
         else

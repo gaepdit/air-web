@@ -10,7 +10,7 @@ public class OrderIdExistsTests
     private EnforcementActionRepository _repository;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetEnforcementActionRepository();
+    public async Task SetUp() => _repository = (await RepositoryHelper.CreateAsync()).GetEnforcementActionRepository();
 
     [TearDown]
     public void TearDown() => _repository.Dispose();

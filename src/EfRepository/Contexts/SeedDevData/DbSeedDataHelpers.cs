@@ -10,19 +10,19 @@ namespace AirWeb.EfRepository.Contexts.SeedDevData;
 
 public static class DbSeedDataHelpers
 {
-    public static void SeedAllData(AppDbContext context)
+    public static async Task SeedAllData(this AppDbContext context)
     {
         ClearAllStaticData();
-        SeedOfficeData(context);
-        SeedIdentityData(context);
+        await SeedOfficeData(context);
+        await SeedIdentityData(context);
 
-        SeedFceData(context);
-        SeedNotificationTypeData(context);
-        SeedComplianceWorkData(context);
-        SeedCaseFileData(context);
-        SeedEnforcementActionData(context);
+        await SeedFceData(context);
+        await SeedNotificationTypeData(context);
+        await SeedComplianceWorkData(context);
+        await SeedCaseFileData(context);
+        await SeedEnforcementActionData(context);
 
-        SeedSbeapData(context);
+        await SeedSbeapData(context);
     }
 
     private static void ClearAllStaticData()
@@ -44,220 +44,222 @@ public static class DbSeedDataHelpers
         UserData.ClearData();
     }
 
-    private static void SeedCaseFileData(AppDbContext context)
+    private static async Task SeedCaseFileData(AppDbContext context)
     {
-        if (context.EnforcementCaseFiles.Any()) return;
+        if (await context.EnforcementCaseFiles.AnyAsync()) return;
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.BeginTransaction();
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(AppDbContext.EnforcementCaseFiles)} ON");
+            await context.Database.BeginTransactionAsync();
+            await context.Database.ExecuteSqlRawAsync(
+                $"SET IDENTITY_INSERT {nameof(AppDbContext.EnforcementCaseFiles)} ON");
         }
 
         context.EnforcementCaseFiles.AddRange(CaseFileData.GetData);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(AppDbContext.EnforcementCaseFiles)} OFF");
-            context.Database.CommitTransaction();
+            await context.Database.ExecuteSqlRawAsync(
+                $"SET IDENTITY_INSERT {nameof(AppDbContext.EnforcementCaseFiles)} OFF");
+            await context.Database.CommitTransactionAsync();
         }
     }
 
-    private static void SeedEnforcementActionData(AppDbContext context)
+    private static async Task SeedEnforcementActionData(AppDbContext context)
     {
-        if (!context.AdministrativeOrders.Any())
+        if (!await context.AdministrativeOrders.AnyAsync())
             context.AdministrativeOrders.AddRange(EnforcementActionData.GetData.OfType<AdministrativeOrder>());
 
-        if (!context.ConsentOrders.Any())
+        if (!await context.ConsentOrders.AnyAsync())
             context.ConsentOrders.AddRange(EnforcementActionData.GetData.OfType<ConsentOrder>());
 
-        if (!context.InformationalLetters.Any())
+        if (!await context.InformationalLetters.AnyAsync())
             context.InformationalLetters.AddRange(EnforcementActionData.GetData.OfType<InformationalLetter>());
 
-        if (!context.LettersOfNoncompliance.Any())
+        if (!await context.LettersOfNoncompliance.AnyAsync())
             context.LettersOfNoncompliance.AddRange(EnforcementActionData.GetData.OfType<LetterOfNoncompliance>());
 
-        if (!context.NoFurtherActionLetters.Any())
+        if (!await context.NoFurtherActionLetters.AnyAsync())
             context.NoFurtherActionLetters.AddRange(EnforcementActionData.GetData.OfType<NoFurtherActionLetter>());
 
-        if (!context.NoticesOfViolation.Any())
+        if (!await context.NoticesOfViolation.AnyAsync())
             context.NoticesOfViolation.AddRange(EnforcementActionData.GetData.OfType<NoticeOfViolation>());
 
-        if (!context.NovNfaLetters.Any())
+        if (!await context.NovNfaLetters.AnyAsync())
             context.NovNfaLetters.AddRange(EnforcementActionData.GetData.OfType<NovNfaLetter>());
 
-        if (!context.ProposedConsentOrders.Any())
+        if (!await context.ProposedConsentOrders.AnyAsync())
             context.ProposedConsentOrders.AddRange(EnforcementActionData.GetData.OfType<ProposedConsentOrder>());
 
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedFceData(AppDbContext context)
+    private static async Task SeedFceData(AppDbContext context)
     {
-        if (context.Fces.Any()) return;
+        if (await context.Fces.AnyAsync()) return;
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.BeginTransaction();
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(AppDbContext.Fces)} ON");
+            await context.Database.BeginTransactionAsync();
+            await context.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT {nameof(AppDbContext.Fces)} ON");
         }
 
         context.Fces.AddRange(FceData.GetData);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(AppDbContext.Fces)} OFF");
-            context.Database.CommitTransaction();
+            await context.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT {nameof(AppDbContext.Fces)} OFF");
+            await context.Database.CommitTransactionAsync();
         }
     }
 
-    private static void SeedNotificationTypeData(AppDbContext context)
+    private static async Task SeedNotificationTypeData(AppDbContext context)
     {
-        if (context.NotificationTypes.Any()) return;
+        if (await context.NotificationTypes.AnyAsync()) return;
         context.NotificationTypes.AddRange(NotificationTypeData.GetData);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedComplianceWorkData(AppDbContext context)
+    private static async Task SeedComplianceWorkData(AppDbContext context)
     {
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.BeginTransaction();
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(ComplianceWork)} ON");
+            await context.Database.BeginTransactionAsync();
+            await context.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT {nameof(ComplianceWork)} ON");
         }
 
-        if (!context.Accs.Any())
+        if (!await context.Accs.AnyAsync())
             context.Accs.AddRange(ComplianceWorkData.GetData
                 .Where(work => work is AnnualComplianceCertification)
                 .Cast<AnnualComplianceCertification>());
 
-        if (!context.Inspections.Any())
+        if (!await context.Inspections.AnyAsync())
             context.Inspections.AddRange(ComplianceWorkData.GetData
                 .Where(work => work is Inspection)
                 .Cast<Inspection>());
 
-        if (!context.Notifications.Any())
+        if (!await context.Notifications.AnyAsync())
             context.Notifications.AddRange(ComplianceWorkData.GetData
                 .Where(work => work is Notification)
                 .Cast<Notification>());
 
-        if (!context.PermitRevocations.Any())
+        if (!await context.PermitRevocations.AnyAsync())
             context.PermitRevocations.AddRange(ComplianceWorkData.GetData
                 .Where(work => work is PermitRevocation)
                 .Cast<PermitRevocation>());
 
-        if (!context.Reports.Any())
+        if (!await context.Reports.AnyAsync())
             context.Reports.AddRange(ComplianceWorkData.GetData
                 .Where(work => work is Report)
                 .Cast<Report>());
 
-        if (!context.RmpInspections.Any())
+        if (!await context.RmpInspections.AnyAsync())
             context.RmpInspections.AddRange(ComplianceWorkData.GetData
                 .Where(work => work is RmpInspection)
                 .Cast<RmpInspection>());
 
-        if (!context.SourceTestReviews.Any())
+        if (!await context.SourceTestReviews.AnyAsync())
             context.SourceTestReviews.AddRange(ComplianceWorkData.GetData
                 .Where(work => work is SourceTestReview)
                 .Cast<SourceTestReview>());
 
-        context.SaveChanges();
+        await context.SaveChangesAsync();
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(ComplianceWork)} OFF");
-            context.Database.CommitTransaction();
+            await context.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT {nameof(ComplianceWork)} OFF");
+            await context.Database.CommitTransactionAsync();
         }
     }
 
-    private static void SeedOfficeData(AppDbContext context)
+    private static async Task SeedOfficeData(AppDbContext context)
     {
-        if (context.Offices.Any()) return;
+        if (await context.Offices.AnyAsync()) return;
         context.Offices.AddRange(OfficeData.GetData);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedIdentityData(AppDbContext context)
+    private static async Task SeedIdentityData(AppDbContext context)
     {
         // Seed Users
-        if (!context.Users.Any())
+        if (!await context.Users.AnyAsync())
             context.Users.AddRange(UserData.Users);
 
         // Seed Roles
-        if (!context.Roles.Any())
+        if (!await context.Roles.AnyAsync())
             context.Roles.AddRange(UserData.Roles);
 
         // Seed User Roles
-        if (!context.UserRoles.Any())
+        if (!await context.UserRoles.AnyAsync())
             context.UserRoles.AddRange(UserData.UserRoles);
 
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedSbeapData(AppDbContext context)
+    private static async Task SeedSbeapData(AppDbContext context)
     {
-        SeedActionItemTypeData(context);
-        SeedAgencyData(context);
-        SeedCustomerData(context);
-        SeedContactData(context);
-        SeedCaseworkData(context);
-        SeedActionItemData(context);
+        await SeedActionItemTypeData(context);
+        await SeedAgencyData(context);
+        await SeedCustomerData(context);
+        await SeedContactData(context);
+        await SeedCaseworkData(context);
+        await SeedActionItemData(context);
     }
 
-    private static void SeedActionItemData(AppDbContext context)
+    private static async Task SeedActionItemData(AppDbContext context)
     {
-        if (context.SbeapActionItems.Any()) return;
+        if (await context.SbeapActionItems.AnyAsync()) return;
         context.SbeapActionItems.AddRange(ActionItemData.GetActionItems);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedActionItemTypeData(AppDbContext context)
+    private static async Task SeedActionItemTypeData(AppDbContext context)
     {
-        if (context.ActionItemTypes.Any()) return;
+        if (await context.ActionItemTypes.AnyAsync()) return;
         context.ActionItemTypes.AddRange(ActionItemTypeData.GetActionItemTypes);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedAgencyData(AppDbContext context)
+    private static async Task SeedAgencyData(AppDbContext context)
     {
-        if (context.SbeapAgencies.Any()) return;
+        if (await context.SbeapAgencies.AnyAsync()) return;
         context.SbeapAgencies.AddRange(AgencyData.GetAgencies);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedCaseworkData(AppDbContext context)
+    private static async Task SeedCaseworkData(AppDbContext context)
     {
-        if (context.SbeapCases.Any()) return;
+        if (await context.SbeapCases.AnyAsync()) return;
         context.SbeapCases.AddRange(CaseworkData.GetCases);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 
-    private static void SeedContactData(AppDbContext context)
+    private static async Task SeedContactData(AppDbContext context)
     {
-        if (context.SbeapContacts.Any()) return;
+        if (await context.SbeapContacts.AnyAsync()) return;
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.BeginTransaction();
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(PhoneNumber)} ON");
+            await context.Database.BeginTransactionAsync();
+            await context.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT {nameof(PhoneNumber)} ON");
         }
 
         context.SbeapContacts.AddRange(ContactData.GetContacts);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.ExecuteSqlRaw($"SET IDENTITY_INSERT {nameof(PhoneNumber)} OFF");
-            context.Database.CommitTransaction();
+            await context.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT {nameof(PhoneNumber)} OFF");
+            await context.Database.CommitTransactionAsync();
         }
     }
 
-    private static void SeedCustomerData(AppDbContext context)
+    private static async Task SeedCustomerData(AppDbContext context)
     {
-        if (context.SbeapCustomers.Any()) return;
+        if (await context.SbeapCustomers.AnyAsync()) return;
         context.SbeapCustomers.AddRange(CustomerData.GetCustomers);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 }

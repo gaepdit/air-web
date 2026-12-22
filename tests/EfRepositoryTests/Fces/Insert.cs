@@ -8,39 +8,19 @@ public class Insert
     private readonly FacilityId _facilityId = (FacilityId)"001-00001";
 
     [Test]
-    [Platform("Win")]
-    public async Task InsertItem_InSqlServer_IncreasesCount()
+    public async Task InsertItem_IncreasesCount()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateSqlServerRepositoryHelper(this);
-        await using var repository = repositoryHelper.GetFceRepository();
+        await using var repository = (await RepositoryHelper.CreateAsync()).GetFceRepository();
 
-        var initialCount = repositoryHelper.Context.Set<Fce>().Count();
-        var entity = new Fce(null, _facilityId, 2000, null);
+        var initialCount = repository.Context.Set<Fce>().Count();
+        var entity = new Fce(null, _facilityId, 2000);
 
         // Act
         await repository.InsertAsync(entity);
 
         // Assert
-        repositoryHelper.ClearChangeTracker();
-        repositoryHelper.Context.Set<Fce>().Count().Should().Be(initialCount + 1);
-    }
-
-    [Test]
-    public async Task InsertItem_InSqlite_IncreasesCount()
-    {
-        // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
-        await using var repository = repositoryHelper.GetFceRepository();
-
-        var initialCount = repositoryHelper.Context.Set<Fce>().Count();
-        var entity = new Fce(null, _facilityId, 2000, null);
-
-        // Act
-        await repository.InsertAsync(entity);
-
-        // Assert
-        repositoryHelper.ClearChangeTracker();
-        repositoryHelper.Context.Set<Fce>().Count().Should().Be(initialCount + 1);
+        repository.ClearChangeTracker();
+        repository.Context.Set<Fce>().Count().Should().Be(initialCount + 1);
     }
 }

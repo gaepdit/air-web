@@ -9,7 +9,7 @@ public class ExistsTests
     private FceRepository _repository = null!;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetFceRepository();
+    public async Task SetUp() => _repository = (await RepositoryHelper.CreateAsync()).GetFceRepository();
 
     [TearDown]
     public void TearDown() => _repository.Dispose();

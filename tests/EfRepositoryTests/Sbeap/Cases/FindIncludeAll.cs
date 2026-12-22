@@ -1,14 +1,14 @@
-using AirWeb.Domain.Sbeap.Entities.Cases;
+using AirWeb.EfRepository.SbeapRepositories;
 using AirWeb.TestData.Sbeap;
 
 namespace EfRepositoryTests.Sbeap.Cases;
 
 public class FindIncludeAll
 {
-    private ICaseworkRepository _repository = null!;
+    private CaseworkRepository _repository = null!;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetCaseworkRepository();
+    public async Task SetUp() => _repository = (await RepositoryHelper.CreateAsync()).GetCaseworkRepository();
 
     [TearDown]
     public async Task TearDown() => await _repository.DisposeAsync();

@@ -1,4 +1,3 @@
-using AirWeb.Domain.Compliance.EnforcementEntities.CaseFiles;
 using AirWeb.EfRepository.ComplianceRepositories;
 
 namespace EfRepositoryTests.CaseFiles;
@@ -11,10 +10,10 @@ public class GetNextId
     public void TearDown() => _repository.Dispose();
 
     [Test]
-    public void GivenExistingItems_ReturnsNull()
+    public async Task GivenExistingItems_ReturnsNull()
     {
         // Arrange
-        _repository = RepositoryHelper.CreateRepositoryHelper().GetCaseFileRepository();
+        _repository = (await RepositoryHelper.CreateAsync()).GetCaseFileRepository();
 
         // Act
         var result = _repository.GetNextId();
@@ -28,9 +27,8 @@ public class GetNextId
     public async Task GivenEmptyItems_ReturnsNull()
     {
         // Arrange
-        var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
-        _repository = repositoryHelper.GetCaseFileRepository();
-        await repositoryHelper.ClearTableAsync<CaseFile, int>();
+        _repository = (await RepositoryHelper.CreateAsync()).GetCaseFileRepository();
+        await _repository.ClearTableAsync();
 
         // Act
         var result = _repository.GetNextId();

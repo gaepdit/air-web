@@ -1,4 +1,3 @@
-using AirWeb.Domain.Compliance.ComplianceEntities.ComplianceMonitoring;
 using AirWeb.EfRepository.ComplianceRepositories;
 
 namespace EfRepositoryTests.ComplianceMonitoring;
@@ -11,10 +10,10 @@ public class GetNextId
     public void TearDown() => _repository.Dispose();
 
     [Test]
-    public void GivenExistingItems_ReturnsNull()
+    public async Task GivenExistingItems_ReturnsNull()
     {
         // Arrange
-        _repository = RepositoryHelper.CreateRepositoryHelper().GetComplianceWorkRepository();
+        _repository = (await RepositoryHelper.CreateAsync()).GetComplianceWorkRepository();
 
         // Act
         var result = _repository.GetNextId();
@@ -27,9 +26,8 @@ public class GetNextId
     public async Task GivenEmptyItems_ReturnsNull()
     {
         // Arrange
-        var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
-        _repository = repositoryHelper.GetComplianceWorkRepository();
-        await repositoryHelper.ClearTableAsync<ComplianceWork, int>();
+        _repository = (await RepositoryHelper.CreateAsync()).GetComplianceWorkRepository();
+        await _repository.ClearTableAsync();
 
         // Act
         var result = _repository.GetNextId();

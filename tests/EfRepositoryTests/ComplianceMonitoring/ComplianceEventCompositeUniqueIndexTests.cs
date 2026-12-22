@@ -12,9 +12,9 @@ public class ComplianceEventCompositeUniqueIndexTests
     public async Task Insert_DifferentFacilitiesSameActionNumber_Succeeds()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
-        await using var repository = repositoryHelper.GetComplianceWorkRepository();
-        await repositoryHelper.ClearTableAsync<ComplianceWork, int>();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
+        var repository = repositoryHelper.GetComplianceWorkRepository();
+        await repository.ClearTableAsync();
 
         var report1 = new Report(null, (FacilityId)"00199998") { ActionNumber = 1 };
         var report2 = new Report(null, (FacilityId)"00199999") { ActionNumber = 1 };
@@ -24,17 +24,17 @@ public class ComplianceEventCompositeUniqueIndexTests
         await repository.InsertAsync(report2);
 
         // Assert - both should be saved successfully
-        repositoryHelper.ClearChangeTracker();
-        (await repositoryHelper.Context.Set<Report>().CountAsync(f => f.ActionNumber == 1)).Should().Be(2);
+        repository.ClearChangeTracker();
+        (await repository.Context.Set<Report>().CountAsync(f => f.ActionNumber == 1)).Should().Be(2);
     }
 
     [Test]
     public async Task Insert_SameFacilitySameActionNumber_Fails()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
         var repository = repositoryHelper.GetComplianceWorkRepository();
-        await repositoryHelper.ClearTableAsync<ComplianceWork, int>();
+        await repository.ClearTableAsync();
 
         var report1 = new Report(null, _facilityId) { ActionNumber = 1 };
         var report2 = new Report(null, _facilityId) { ActionNumber = 1 };
@@ -51,9 +51,9 @@ public class ComplianceEventCompositeUniqueIndexTests
     public async Task Insert_SameFacilityDifferentActionNumber_Succeeds()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
         await using var repository = repositoryHelper.GetComplianceWorkRepository();
-        await repositoryHelper.ClearTableAsync<ComplianceWork, int>();
+        await repository.ClearTableAsync();
 
         var report1 = new Report(null, _facilityId) { ActionNumber = 1 };
         var report2 = new Report(null, _facilityId) { ActionNumber = 2 };
@@ -63,8 +63,8 @@ public class ComplianceEventCompositeUniqueIndexTests
         await repository.InsertAsync(report2);
 
         // Assert - both should be saved successfully
-        repositoryHelper.ClearChangeTracker();
-        (await repositoryHelper.Context.Set<Report>()
+        repository.ClearChangeTracker();
+        (await repository.Context.Set<Report>()
             .CountAsync(f => f.FacilityId == _facilityId.ToString())).Should().Be(2);
     }
 
@@ -72,9 +72,9 @@ public class ComplianceEventCompositeUniqueIndexTests
     public async Task Insert_NullActionNumbers_Succeeds()
     {
         // Arrange
-        await using var repositoryHelper = RepositoryHelper.CreateRepositoryHelper();
+        await using var repositoryHelper = await RepositoryHelper.CreateAsync();
         await using var repository = repositoryHelper.GetComplianceWorkRepository();
-        await repositoryHelper.ClearTableAsync<ComplianceWork, int>();
+        await repository.ClearTableAsync();
 
         var report1 = new Report(null, _facilityId) { ActionNumber = null };
         var report2 = new Report(null, _facilityId) { ActionNumber = null };
@@ -84,8 +84,8 @@ public class ComplianceEventCompositeUniqueIndexTests
         await repository.InsertAsync(report2);
 
         // Assert - both should be saved successfully (null values don't violate unique constraint)
-        repositoryHelper.ClearChangeTracker();
-        (await repositoryHelper.Context.Set<Report>()
+        repository.ClearChangeTracker();
+        (await repository.Context.Set<Report>()
             .CountAsync(f => f.FacilityId == _facilityId.ToString() && f.ActionNumber == null)).Should().Be(2);
     }
 }
